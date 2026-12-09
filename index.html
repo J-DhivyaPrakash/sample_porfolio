@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme === 'light' || savedScheme === 'dark' ? savedScheme : 'dark';
+    } catch (_) {
+      // Storage unavailable; keep default dark theme
+    }
+  </script>
+
+  <title>Dhivya Prakash J. | Computer Science Engineering Student &amp; Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Dhivya Prakash J., a 3rd-year B.E. Computer Science and Engineering student at Kongu Engineering College specializing in Full Stack Development, AI/ML, IoT, and problem solving.">
+  <meta name="author" content="Dhivya Prakash J.">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Dhivya Prakash J. | Developer Portfolio">
+  <meta property="og:description" content="Computer Science Engineering Student, Aspiring Software Developer, and Full Stack Developer focused on AI/ML, IoT, and real-world problem solving.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/profile-placeholder.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient background glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb--purple"></div>
+    <div class="glow-orb glow-orb--blue"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary">
+      <a href="#home" class="brand-logo" aria-label="Dhivya Prakash J. Home">
+        <span class="brand-logo__mark">DP</span>
+        <span class="brand-logo__text">Dhivya Prakash</span>
+      </a>
+
+      <ul class="nav-links" id="desktop-nav">
+        <li><a href="#home" class="nav-link is-active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="assets/Dhivya_Prakash_J_Resume.pdf" download class="btn btn--sm btn--outline nav-resume-btn" data-resume-link>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download Resume</span>
+        </a>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="visually-hidden theme-toggle__label-light">Switch to light theme</span>
+          <span class="visually-hidden theme-toggle__label-dark">Switch to dark theme</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="drawer-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" class="mobile-drawer" closedby="any" aria-label="Mobile navigation">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <span class="brand-logo">
+          <span class="brand-logo__mark">DP</span>
+          <span class="brand-logo__text">Menu</span>
+        </span>
+        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close navigation menu" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="mobile-drawer__links">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+          <li><a href="#education" class="mobile-nav-link">Education</a></li>
+          <li><a href="#certifications" class="mobile-nav-link">Certifications</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a href="assets/Dhivya_Prakash_J_Resume.pdf" download class="btn btn--primary btn--full" data-resume-link>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero section">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="hero__badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Internships &amp; Software Developer Roles</span>
+          </div>
+
+          <p class="hero__eyebrow">HELLO, I'M</p>
+          <h1 class="hero__title">
+            <span class="gradient-text">DHIVYA PRAKASH J.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Computer Science Engineering Student <span class="sep" aria-hidden="true">|</span>
+            Aspiring Software Developer <span class="sep" aria-hidden="true">|</span>
+            Full Stack Developer
+          </p>
+
+          <div class="hero__typing-wrap" aria-label="Focus areas">
+            <span class="hero__typing-prefix">&gt;_</span>
+            <span id="typing-text" class="hero__typing-text">Full Stack Developer</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero__description">
+            I'm a passionate Computer Science Engineering student interested in developing innovative software solutions, building modern web applications, and solving real-world problems through programming, AI/ML, and IoT technologies.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary btn--glow">
+              <span>Explore My Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">Contact Me</a>
+            <a href="assets/Dhivya_Prakash_J_Resume.pdf" download class="btn btn--outline" data-resume-link>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero__socials" aria-label="Quick social links">
+            <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub profile (opens in new tab)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/j-dhivya-prakash/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn profile (opens in new tab)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a href="mailto:your.email@example.com" class="social-icon-btn" data-email-link aria-label="Email placeholder: your.email@example.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2 8 5 8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="hero__email-hint" data-email-text>your.email@example.com (Editable)</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="profile-frame">
+            <div class="profile-frame__ring" aria-hidden="true"></div>
+            <img
+              src="assets/profile-placeholder.svg"
+              alt="Dhivya Prakash J. profile photo placeholder"
+              class="profile-frame__img"
+              width="380"
+              height="380"
+              fetchpriority="high"
+            >
+            <div class="profile-chip glass-card">
+              <span class="profile-chip__label">B.E. CSE • 3rd Year</span>
+              <span class="profile-chip__value">Kongu Engineering College</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">INTRODUCTION</p>
+          <h2 class="section-title">About Me</h2>
+        </header>
+
+        <div class="about-layout">
+          <article class="glass-card about-bio reveal">
+            <p class="about-bio__text">
+              I'm <strong>Dhivya Prakash J.</strong>, a third-year Computer Science and Engineering student at <strong>Kongu Engineering College</strong> with a CGPA of <strong>7.39</strong>. I enjoy developing practical applications using programming, full-stack development, Artificial Intelligence, and IoT technologies. I am passionate about learning new technologies and transforming ideas into useful real-world solutions.
+            </p>
+            <div class="about-meta">
+              <div class="about-meta__item">
+                <span class="about-meta__label">Degree</span>
+                <span class="about-meta__value">B.E. Computer Science &amp; Engineering</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Institution</span>
+                <span class="about-meta__value">Kongu Engineering College</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Current Year &amp; CGPA</span>
+                <span class="about-meta__value">3rd Year • 7.39 CGPA</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="about-pillars">
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-card__icon pillar-card__icon--purple">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Full Stack Development</h3>
+              <p>Building responsive interfaces, backend services, and CMS-powered web applications using modern JavaScript stacks.</p>
+            </article>
+
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-card__icon pillar-card__icon--blue">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v3a4 4 0 0 1-8 0v-3H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.5" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="10" r="1" fill="currentColor"/></svg>
+              </div>
+              <h3>Artificial Intelligence &amp; Machine Learning</h3>
+              <p>Exploring deep learning, Convolutional Neural Networks (CNNs), and image classification pipelines with Python and TensorFlow.</p>
+            </article>
+
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-card__icon pillar-card__icon--teal">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-6.3-4.3a9 9 0 0 1 12.6 0M2.8 12.2a13 13 0 0 1 18.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Internet of Things (IoT)</h3>
+              <p>Designing sensor-driven monitoring systems, threshold automation, and real-time alert workflows for practical environments.</p>
+            </article>
+
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-card__icon pillar-card__icon--amber">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6m0 6v6M3 12h6m6 0h6M5.6 5.6l4.2 4.2m4.4 4.4 4.2 4.2m0-12.8-4.2 4.2m-4.4 4.4-4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Data Structures &amp; Problem Solving</h3>
+              <p>Strengthening algorithmic thinking and structured software engineering foundations in C, Java, and Python.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">CAPABILITIES</p>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-lead">Core languages, frameworks, databases, and engineering domains I work with.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3m8-6 3 3-3 3m-5 4 2-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Programming</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">C</li>
+              <li class="skill-pill">Java</li>
+              <li class="skill-pill">Python</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 18v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Frontend</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">HTML</li>
+              <li class="skill-pill">CSS</li>
+              <li class="skill-pill">JavaScript</li>
+              <li class="skill-pill">React.js</li>
+              <li class="skill-pill">Next.js</li>
+              <li class="skill-pill">Tailwind CSS</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
+              </span>
+              <h3>Backend</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">Node.js</li>
+              <li class="skill-pill">Express.js</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <h3>Database</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">MySQL</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>AI / ML</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">Python</li>
+              <li class="skill-pill">TensorFlow</li>
+              <li class="skill-pill">CNN</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Tools</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">Git</li>
+              <li class="skill-pill">GitHub</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-category skill-category--wide reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Other Core Areas</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-pill">Data Structures and Algorithms</li>
+              <li class="skill-pill">Full Stack Development</li>
+              <li class="skill-pill">IoT</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">SELECTED WORK</p>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-lead">Practical engineering projects across Full Stack Web, Database Systems, Deep Learning, and IoT Automation.</p>
+        </header>
+
+        <!-- Technology Filter Bar -->
+        <div class="project-filters reveal" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">React / Node / CMS</button>
+          <button type="button" class="filter-btn" data-filter="java" aria-pressed="false">Java / MySQL</button>
+          <button type="button" class="filter-btn" data-filter="aiml" aria-pressed="false">Python / TensorFlow / CNN</button>
+          <button type="button" class="filter-btn" data-filter="iot" aria-pressed="false">IoT / Automation</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card reveal" data-category="fullstack" data-tech="react.js node.js express.js sanity cms">
+            <div class="project-card__media">
+              <img src="assets/project-veldursen.svg" alt="Veldursen Enterprise Website and Sanity CMS interface preview" width="800" height="450">
+              <span class="project-badge">~80% Effort Reduction</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Veldursen Enterprise Website</h3>
+              <p class="project-card__desc">
+                Developed an enterprise website with a content management system to simplify website content updates and management.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>Sanity CMS</li>
+              </ul>
+              <ul class="feature-list">
+                <li>Dynamic content management</li>
+                <li>Responsive user interface</li>
+                <li>Backend integration</li>
+                <li>Content management using Sanity CMS</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary" aria-label="View Veldursen Enterprise Website on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn--sm btn--primary" data-project-id="veldursen">
+                  <span>View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card reveal" data-category="java" data-tech="java mysql">
+            <div class="project-card__media">
+              <img src="assets/project-marks.svg" alt="Marks Management System application preview" width="800" height="450">
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Marks Management System</h3>
+              <p class="project-card__desc">
+                Developed a student marks management application to manage student records, academic marks, and reports.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Java</li>
+                <li>MySQL</li>
+              </ul>
+              <ul class="feature-list">
+                <li>Student record management</li>
+                <li>Marks management</li>
+                <li>Database integration</li>
+                <li>Organized academic information</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary" aria-label="View Marks Management System on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn--sm btn--primary" data-project-id="marks">
+                  <span>View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card project-card reveal" data-category="aiml" data-tech="python tensorflow cnn">
+            <div class="project-card__media">
+              <img src="assets/project-oral-cancer.svg" alt="Oral Cancer Detection convolutional neural network pipeline preview" width="800" height="450">
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Oral Cancer Detection</h3>
+              <p class="project-card__desc">
+                Developed a deep learning-based image classification application to identify oral cancer-related patterns from medical images.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>TensorFlow</li>
+                <li>CNN</li>
+              </ul>
+              <ul class="feature-list">
+                <li>Image processing</li>
+                <li>CNN-based classification</li>
+                <li>Deep learning</li>
+                <li>AI-based analysis</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary" aria-label="View Oral Cancer Detection on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn--sm btn--primary" data-project-id="oral-cancer">
+                  <span>View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Dedicated Smart IoT Dashboard Card -->
+          <article class="glass-card project-card project-card--iot reveal" data-category="iot" data-tech="iot sensors automation real-time monitoring">
+            <!-- Smart IoT Dashboard Visual -->
+            <div class="iot-dashboard" aria-label="Smart aquaculture IoT monitoring dashboard visual">
+              <div class="iot-dashboard__header">
+                <div class="iot-dashboard__title">
+                  <span class="iot-status-dot" aria-hidden="true"></span>
+                  <span>Smart Fish Pond Monitor</span>
+                </div>
+                <span class="iot-dashboard__mode">Real-Time Automation</span>
+              </div>
+
+              <!-- Sensor Illustrations Grid -->
+              <div class="iot-sensors-grid">
+                <div class="iot-sensor-tile">
+                  <svg class="iot-sensor-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.7 6 11a6 6 0 1 1-12 0c0-4.3 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="iot-sensor-name">Water Level</span>
+                  <span class="iot-sensor-state">Threshold Tracked</span>
+                </div>
+                <div class="iot-sensor-tile">
+                  <svg class="iot-sensor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="iot-sensor-name">Water pH</span>
+                  <span class="iot-sensor-state">Continuous Scan</span>
+                </div>
+                <div class="iot-sensor-tile">
+                  <svg class="iot-sensor-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <span class="iot-sensor-name">Temperature</span>
+                  <span class="iot-sensor-state">Water Thermal</span>
+                </div>
+                <div class="iot-sensor-tile">
+                  <svg class="iot-sensor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="16" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <span class="iot-sensor-name">Dissolved O₂</span>
+                  <span class="iot-sensor-state">DO Measured</span>
+                </div>
+              </div>
+
+              <!-- Automation & Alerts Strip + Water Graphic -->
+              <div class="iot-automation-bar">
+                <div class="iot-auto-pill">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  <span>Motor: Auto ON below threshold</span>
+                </div>
+                <div class="iot-auto-pill">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Notification &amp; Buzzer Alerts</span>
+                </div>
+              </div>
+
+              <svg class="iot-wave-graphic" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 22 Q 50 6 100 22 T 200 22 T 300 22 T 400 22 L 400 44 L 0 44 Z" fill="currentColor" fill-opacity="0.16"/>
+                <path d="M0 24 Q 50 10 100 24 T 200 24 T 300 24 T 400 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"/>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">IoT-Based Fish Monitoring System</h3>
+              <p class="project-card__desc">
+                Developed an intelligent IoT-based Fish Monitoring System to continuously monitor fish pond water quality and automate essential water management operations.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>IoT</li>
+                <li>Sensors</li>
+                <li>Automation</li>
+                <li>Real-Time Monitoring</li>
+              </ul>
+              <ul class="feature-list">
+                <li>Continuously monitors water level, water pH, temperature, and dissolved oxygen (DO)</li>
+                <li>Automatically switches ON the motor when water level falls below the defined threshold</li>
+                <li>Sends notification alerts when required &amp; activates a buzzer alert for water-level conditions</li>
+                <li>Smart aquaculture monitoring with real-time water quality tracking</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary" aria-label="View IoT-Based Fish Monitoring System on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn--sm btn--primary" data-project-id="fish-iot">
+                  <span>View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p id="projects-empty" class="projects-empty" hidden>No projects match the selected filter.</p>
+      </div>
+    </section>
+
+    <!-- 5. INTERNSHIP EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">INDUSTRY EXPOSURE</p>
+          <h2 class="section-title">Internship Experience</h2>
+        </header>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-dot"></span>
+            </div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <h3 class="timeline-card__role">Full Stack Development / Software Development Intern</h3>
+                  <p class="timeline-card__org">CopterCode, IITM Research Park</p>
+                </div>
+                <span class="duration-pill">One Month</span>
+              </div>
+              <p class="timeline-card__desc">
+                Gained practical experience in software development, frontend development, and web application development while working with modern development technologies.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION SECTION -->
+    <section id="education" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">ACADEMIC BACKGROUND</p>
+          <h2 class="section-title">Education</h2>
+        </header>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-dot timeline-dot--blue"></span>
+            </div>
+            <div class="glass-card education-card">
+              <div class="education-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="education-card__content">
+                <div class="education-card__top">
+                  <div>
+                    <h3>Bachelor of Engineering – Computer Science and Engineering</h3>
+                    <p class="education-card__college">Kongu Engineering College</p>
+                  </div>
+                  <span class="duration-pill">3rd Year</span>
+                </div>
+                <div class="education-metrics">
+                  <div class="metric-box">
+                    <span class="metric-box__label">Current Academic Standing</span>
+                    <span class="metric-box__value">3rd Year (B.E. CSE)</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-box__label">Cumulative GPA</span>
+                    <span class="metric-box__value gradient-text">7.39 CGPA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CERTIFICATIONS & ACHIEVEMENTS SECTION (Editable Placeholders Only) -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">CREDENTIALS &amp; MILESTONES</p>
+          <h2 class="section-title">Certifications &amp; Achievements</h2>
+          <p class="section-lead">Editable template cards ready to be updated with verified certificates, coding milestones, and event participation.</p>
+        </header>
+
+        <div class="certs-grid">
+          <article class="glass-card cert-card reveal">
+            <span class="placeholder-tag">Editable Placeholder</span>
+            <h3>Technical Certifications</h3>
+            <p class="cert-card__meta">Issuing Organization • Month Year</p>
+            <p class="cert-card__desc">Add your verified course or platform certification title, credential ID, and skills covered.</p>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <span class="placeholder-tag">Editable Placeholder</span>
+            <h3>Coding Achievements</h3>
+            <p class="cert-card__meta">Platform / Contest • Rank or Milestone</p>
+            <p class="cert-card__desc">Add competitive programming ranks, problem-solving milestones, or contest accomplishments.</p>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <span class="placeholder-tag">Editable Placeholder</span>
+            <h3>Hackathons</h3>
+            <p class="cert-card__meta">Hackathon Name • Role / Outcome</p>
+            <p class="cert-card__desc">Document hackathon projects, team collaboration, and recognition or finalist status.</p>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <span class="placeholder-tag">Editable Placeholder</span>
+            <h3>Workshops</h3>
+            <p class="cert-card__meta">Host Institution / Organization • Topic</p>
+            <p class="cert-card__desc">List hands-on technical workshops attended in Full Stack, AI/ML, or IoT systems.</p>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <span class="placeholder-tag">Editable Placeholder</span>
+            <h3>Technical Events</h3>
+            <p class="cert-card__meta">Symposium / Conference • Year</p>
+            <p class="cert-card__desc">Highlight paper presentations, technical symposiums, or project expos you participated in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CODING PROFILES & SOCIAL LINKS -->
+    <section id="profiles" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">ONLINE PRESENCE</p>
+          <h2 class="section-title">Coding Profiles &amp; Social Links</h2>
+        </header>
+
+        <div class="profiles-grid">
+          <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="glass-card profile-link-card reveal">
+            <div class="profile-link-card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+            </div>
+            <div class="profile-link-card__info">
+              <h3>GitHub</h3>
+              <p>github.com/J-DhivyaPrakash</p>
+            </div>
+            <span class="profile-link-card__arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/j-dhivya-prakash/" target="_blank" rel="noopener noreferrer" class="glass-card profile-link-card reveal">
+            <div class="profile-link-card__icon profile-link-card__icon--blue">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </div>
+            <div class="profile-link-card__info">
+              <h3>LinkedIn</h3>
+              <p>linkedin.com/in/j-dhivya-prakash</p>
+            </div>
+            <span class="profile-link-card__arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a href="mailto:your.email@example.com" class="glass-card profile-link-card reveal" data-email-link>
+            <div class="profile-link-card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2 8 5 8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="profile-link-card__info">
+              <h3>Email <span class="inline-tag">Placeholder</span></h3>
+              <p data-email-text>your.email@example.com</p>
+            </div>
+            <span class="profile-link-card__arrow" aria-hidden="true">&nearr;</span>
+          </a>
+
+          <div class="glass-card profile-link-card profile-link-card--placeholder reveal">
+            <div class="profile-link-card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3m8-6 3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="profile-link-card__info">
+              <h3>Coding Profile <span class="inline-tag">Editable</span></h3>
+              <p>Add LeetCode / HackerRank / GeeksforGeeks link</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">GET IN TOUCH</p>
+          <h2 class="section-title">LET'S CONNECT</h2>
+          <p class="section-lead">Have an opportunity, project idea, or collaboration in mind? Feel free to connect with me.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="glass-card contact-info-card">
+              <h3>Direct Contact Details</h3>
+              <p class="contact-info-card__note">Email and phone placeholders below can be updated in <code>index.html</code> or <code>PORTFOLIO_CONFIG</code> inside <code>script.js</code>.</p>
+
+              <ul class="contact-details-list">
+                <li>
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2 8 5 8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-detail-label">Email (Editable Placeholder)</span>
+                    <a href="mailto:your.email@example.com" data-email-link data-email-text class="contact-detail-value">your.email@example.com</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-detail-label">Phone (Editable Placeholder)</span>
+                    <a href="tel:+910000000000" data-phone-link data-phone-text class="contact-detail-value">+91 00000 00000</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-detail-label">GitHub</span>
+                    <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="contact-detail-value">github.com/J-DhivyaPrakash</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-detail-label">LinkedIn</span>
+                    <a href="https://www.linkedin.com/in/j-dhivya-prakash/" target="_blank" rel="noopener noreferrer" class="contact-detail-value">linkedin.com/in/j-dhivya-prakash</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="contact-form" class="glass-card contact-form reveal" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your full name"
+                required
+                minlength="2"
+                data-error="contact-name-error"
+              >
+              <span id="contact-name-error" class="error-msg">Please enter your name (at least 2 characters).</span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                data-error="contact-email-error"
+              >
+              <span id="contact-email-error" class="error-msg">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">Subject</label>
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                placeholder="Internship opportunity / Project collaboration"
+                required
+                minlength="3"
+                data-error="contact-subject-error"
+              >
+              <span id="contact-subject-error" class="error-msg">Please enter a subject (at least 3 characters).</span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                required
+                minlength="10"
+                data-error="contact-message-error"
+              ></textarea>
+              <span id="contact-message-error" class="error-msg">Please write a message (at least 10 characters).</span>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="btn btn--primary btn--glow btn--full" id="contact-submit-btn">
+              <span>Send Message</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-credit">Designed &amp; Developed by <strong>Dhivya Prakash J.</strong></p>
+        <p class="footer-copy">&copy; <span id="current-year"></span> Dhivya Prakash J. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/j-dhivya-prakash/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:your.email@example.com" data-email-link aria-label="Email placeholder">Email (Placeholder)</a>
+        <button type="button" id="back-to-top" class="btn btn--sm btn--outline" aria-label="Back to top">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <dialog id="project-modal" class="project-modal" closedby="any" aria-labelledby="modal-project-title">
+    <div class="project-modal__content">
+      <div class="project-modal__header">
+        <div>
+          <p class="project-modal__eyebrow" id="modal-project-category"></p>
+          <h1 class="project-modal__title" id="modal-project-title"></h1>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close project details" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="project-modal__media">
+        <img id="modal-project-image" src="" alt="" width="800" height="450">
+      </div>
+
+      <p class="project-modal__desc" id="modal-project-desc"></p>
+
+      <div id="modal-project-achievement" class="modal-callout" hidden></div>
+
+      <div class="project-modal__section">
+        <h2>Technologies</h2>
+        <ul id="modal-project-tech" class="tech-list"></ul>
+      </div>
+
+      <div class="project-modal__section">
+        <h2>Key Highlights &amp; Functionality</h2>
+        <ul id="modal-project-features" class="feature-list"></ul>
+      </div>
+
+      <p id="modal-project-note" class="modal-note" hidden></p>
+
+      <div class="project-modal__footer">
+        <a id="modal-github-link" href="https://github.com/J-DhivyaPrakash" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          <span>View on GitHub</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn btn--secondary">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast notification for resume path feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
