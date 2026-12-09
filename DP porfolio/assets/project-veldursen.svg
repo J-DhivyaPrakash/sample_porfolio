@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="v-bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0E1B"/>
+      <stop offset="100%" stop-color="#141428"/>
+    </linearGradient>
+    <linearGradient id="v-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#v-bg)"/>
+  <circle cx="660" cy="80" r="180" fill="#8B5CF6" fill-opacity="0.14"/>
+  <circle cx="150" cy="390" r="160" fill="#3B82F6" fill-opacity="0.12"/>
+
+  <!-- Browser Window -->
+  <rect x="64" y="48" width="672" height="354" rx="16" fill="#09090F" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="64" y="48" width="672" height="40" rx="16" fill="#11111B"/>
+  <rect x="64" y="76" width="672" height="12" fill="#11111B"/>
+  <line x1="64" y1="88" x2="736" y2="88" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Window controls -->
+  <circle cx="90" cy="68" r="5" fill="#EF4444" fill-opacity="0.8"/>
+  <circle cx="108" cy="68" r="5" fill="#F59E0B" fill-opacity="0.8"/>
+  <circle cx="126" cy="68" r="5" fill="#10B981" fill-opacity="0.8"/>
+  <rect x="240" y="59" width="320" height="18" rx="9" fill="#1A1A2E"/>
+  <text x="400" y="72" text-anchor="middle" font-family="monospace" font-size="10" fill="#A1A1AA">veldursen-enterprise.cms</text>
+
+  <!-- CMS Sidebar -->
+  <rect x="82" y="106" width="164" height="278" rx="10" fill="#11111B" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <text x="100" y="132" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#8B5CF6">SANITY STUDIO</text>
+  <rect x="96" y="148" width="136" height="28" rx="6" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-opacity="0.4"/>
+  <rect x="106" y="159" width="76" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="96" y="186" width="136" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.03"/>
+  <rect x="106" y="195" width="64" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.6"/>
+  <rect x="96" y="218" width="136" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.03"/>
+  <rect x="106" y="227" width="82" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.6"/>
+  <rect x="96" y="250" width="136" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.03"/>
+  <rect x="106" y="259" width="56" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.6"/>
+
+  <!-- Effort metric badge -->
+  <rect x="96" y="314" width="136" height="54" rx="8" fill="#161626" stroke="#3B82F6" stroke-opacity="0.35"/>
+  <text x="110" y="336" font-family="system-ui, sans-serif" font-size="10" fill="#A1A1AA">Update Effort</text>
+  <text x="110" y="357" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#3B82F6">-80%</text>
+
+  <!-- Main Web Preview -->
+  <rect x="264" y="106" width="454" height="278" rx="10" fill="#11111B" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect x="284" y="126" width="140" height="14" rx="7" fill="url(#v-accent)"/>
+  <rect x="284" y="152" width="290" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.75"/>
+  <rect x="284" y="170" width="240" height="8" rx="4" fill="#A1A1AA" fill-opacity="0.5"/>
+  <rect x="284" y="192" width="96" height="28" rx="8" fill="url(#v-accent)"/>
+
+  <!-- Content cards -->
+  <rect x="284" y="240" width="130" height="124" rx="8" fill="#171726" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="298" y="254" width="102" height="52" rx="6" fill="#8B5CF6" fill-opacity="0.18"/>
+  <rect x="298" y="318" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="298" y="334" width="60" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.5"/>
+
+  <rect x="426" y="240" width="130" height="124" rx="8" fill="#171726" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="440" y="254" width="102" height="52" rx="6" fill="#3B82F6" fill-opacity="0.18"/>
+  <rect x="440" y="318" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="440" y="334" width="60" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.5"/>
+
+  <rect x="568" y="240" width="130" height="124" rx="8" fill="#171726" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="582" y="254" width="102" height="52" rx="6" fill="#10B981" fill-opacity="0.15"/>
+  <rect x="582" y="318" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="582" y="334" width="60" height="6" rx="3" fill="#A1A1AA" fill-opacity="0.5"/>
+</svg>
